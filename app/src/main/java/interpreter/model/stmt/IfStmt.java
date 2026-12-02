@@ -10,7 +10,7 @@ public final class IfStmt implements IStmt {
     private final IStmt elseS;
     public IfStmt(IExp cond, IStmt thenS, IStmt elseS) { this.cond = cond; this.thenS = thenS; this.elseS = elseS; }
     public PrgState execute(PrgState state) throws MyException {
-        IValue value = cond.eval(state.getSymTable());
+        IValue value = cond.eval(state.getSymTable(), state.getHeap());
         if (!(value instanceof BoolValue)) throw new StatementException("if condition is not a boolean");
         state.getExeStack().push(((BoolValue) value).getValue() ? thenS : elseS);
         return state;

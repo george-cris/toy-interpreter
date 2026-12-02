@@ -30,16 +30,16 @@ class ExecutionLogTest {
         new Controller(new Repository(state, logPath.toString()), false).allStep();
 
         String[] entries = Files.readString(logPath).split("\n\n");
-        assertEquals(7, entries.length);
+        assertEquals(12, entries.length);
         assertEquals("previous run", entries[0]);
         for (int i = 1; i < entries.length; i++) {
             var headings = entries[i].lines().filter(line -> line.endsWith(":")).toList();
-            assertEquals(List.of("ExeStack:", "SymTable:", "Out:", "FileTable:"), headings);
+            assertEquals(List.of("ExeStack:", "SymTable:", "Out:", "FileTable:", "Heap:"), headings);
         }
-        assertEquals("ExeStack:\n" + Examples.EX1 + "\nSymTable:\nOut:\nFileTable:", entries[1]);
+        assertEquals("ExeStack:\n" + Examples.EX1 + "\nSymTable:\nOut:\nFileTable:\nHeap:", entries[1]);
         assertTrue(entries[2].startsWith("ExeStack:\nint v\n(v = 2; print(v))\n"));
-        assertTrue(entries[3].contains("SymTable:\nv --> 0\n"));
-        assertEquals("ExeStack:\nSymTable:\nv --> 2\nOut:\n2\nFileTable:", entries[6]);
+        assertTrue(entries[4].contains("SymTable:\nv --> 0\n"));
+        assertEquals("ExeStack:\nSymTable:\nv --> 2\nOut:\n2\nFileTable:\nHeap:", entries[11]);
     }
 
     @Test
@@ -51,9 +51,9 @@ class ExecutionLogTest {
         new Controller(new Repository(state, logPath.toString()), false).allStep();
 
         String[] entries = Files.readString(logPath).split("\n\n");
-        assertEquals(4, entries.length);
-        assertTrue(entries[2].endsWith("FileTable:\n" + input));
-        assertTrue(entries[3].endsWith("FileTable:"));
+        assertEquals(7, entries.length);
+        assertTrue(entries[4].endsWith("FileTable:\n" + input + "\nHeap:"));
+        assertTrue(entries[6].endsWith("FileTable:\nHeap:"));
     }
 
     @Test

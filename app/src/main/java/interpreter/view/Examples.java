@@ -101,6 +101,25 @@ public final class Examples {
         }
         return program;
     }
+    private static final RefType REF_INT = new RefType(new IntType());
+    private static final VarExp V = new VarExp("v");
+    private static final VarExp A = new VarExp("a");
+    private static final IStmt NESTED = sequence(new VarDeclStmt("v", REF_INT),
+            new NewStmt("v", num(20)), new VarDeclStmt("a", new RefType(REF_INT)), new NewStmt("a", V));
+    private static final IExp READ_V = new ReadHeapExp(V);
+    private static final IExp READ_NESTED = new ReadHeapExp(new ReadHeapExp(A));
+
+    public static final IStmt EX6 = sequence(NESTED, new PrintStmt(V), new PrintStmt(A));
+    public static final IStmt EX7 = sequence(NESTED, new PrintStmt(READ_V),
+            new PrintStmt(new ArithExp(ArithOp.ADD, READ_NESTED, num(5))));
+    public static final IStmt EX8 = sequence(new VarDeclStmt("v", REF_INT), new NewStmt("v", num(20)),
+            new PrintStmt(READ_V), new WriteHeapStmt("v", num(30)),
+            new PrintStmt(new ArithExp(ArithOp.ADD, READ_V, num(5))));
+    public static final IStmt EX9 = sequence(NESTED, new NewStmt("v", num(30)), new PrintStmt(READ_NESTED));
+    public static final IStmt EX10 = sequence(new VarDeclStmt("v", new IntType()), new AssignStmt("v", num(4)),
+            new WhileStmt(new RelationalExp(RelOp.GT, V, num(0)), sequence(new PrintStmt(V),
+                    new AssignStmt("v", new ArithExp(ArithOp.SUB, V, num(1))))), new PrintStmt(V));
+
     public static IStmt get(int number) {
         return switch (number) {
             case 1 -> EX1;
@@ -108,8 +127,14 @@ public final class Examples {
             case 3 -> EX3;
             case 4 -> EX4;
             case 5 -> EX5;
+            case 6 -> EX6;
+            case 7 -> EX7;
+            case 8 -> EX8;
+            case 9 -> EX9;
+            case 10 -> EX10;
+
             default -> throw new IllegalArgumentException(
-                    "Alege un exemplu intre 1 si 5."
+                    "Alege un exemplu intre 1 si 10."
             );
         };
     }

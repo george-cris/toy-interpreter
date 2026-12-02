@@ -10,7 +10,7 @@ public final class AssignStmt implements IStmt {
     public AssignStmt(String id, IExp exp) { this.id = id; this.exp = exp; }
     public PrgState execute(PrgState state) throws MyException {
         if (!state.getSymTable().isDefined(id)) throw new StatementException("variable " + id + " was not declared");
-        IValue value = exp.eval(state.getSymTable());
+        IValue value = exp.eval(state.getSymTable(), state.getHeap());
         if (!value.getType().equals(state.getSymTable().lookup(id).getType()))
             throw new StatementException("declared type of variable " + id + " and type of the assigned expression do not match");
         state.getSymTable().update(id,value);
