@@ -29,7 +29,7 @@ class RelationalExpTest {
         table.put("left", new IntValue(left));
         IExp expression = new RelationalExp(op, new VarExp("left"), new ValueExp(new IntValue(right)));
 
-        assertEquals(new BoolValue(expected), expression.eval(table));
+        assertEquals(new BoolValue(expected), expression.eval(table, new interpreter.model.adt.MyHeap()));
     }
 
     @Test
@@ -38,7 +38,7 @@ class RelationalExpTest {
                 new ValueExp(new BoolValue(true)), new ValueExp(new IntValue(3)));
 
         ExpressionException error = assertThrows(ExpressionException.class,
-                () -> expression.eval(new MyDictionary<>()));
+                () -> expression.eval(new MyDictionary<>(), new interpreter.model.adt.MyHeap()));
         assertEquals("first operand is not an integer", error.getMessage());
     }
 
@@ -48,7 +48,7 @@ class RelationalExpTest {
                 new ValueExp(new IntValue(3)), new ValueExp(new StringValue("3")));
 
         ExpressionException error = assertThrows(ExpressionException.class,
-                () -> expression.eval(new MyDictionary<>()));
+                () -> expression.eval(new MyDictionary<>(), new interpreter.model.adt.MyHeap()));
         assertEquals("second operand is not an integer", error.getMessage());
     }
 }

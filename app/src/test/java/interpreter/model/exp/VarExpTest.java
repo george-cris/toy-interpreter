@@ -12,7 +12,7 @@ import interpreter.controller.Controller;
 import interpreter.repository.Repository;
 import interpreter.view.Examples;
 class VarExpTest {
- @Test void looksUpCurrentValueWithoutChangingTable() throws MyException { var t=new MyDictionary<String,IValue>(); t.put("x",new IntValue(5)); assertEquals(new IntValue(5),new VarExp("x").eval(t)); assertEquals(new IntValue(5),t.lookup("x")); }
- @Test void undefinedVariableThrows() { assertThrows(ExpressionException.class,()->new VarExp("x").eval(new MyDictionary<>())); }
- @Test void constantReturnsItsValue() throws MyException { assertEquals(new BoolValue(true),new ValueExp(new BoolValue(true)).eval(new MyDictionary<>())); }
+ @Test void looksUpCurrentValueWithoutChangingTable() throws MyException { var t=new MyDictionary<String,IValue>(); t.put("x",new IntValue(5)); assertEquals(new IntValue(5),new VarExp("x").eval(t, new interpreter.model.adt.MyHeap())); assertEquals(new IntValue(5),t.lookup("x")); }
+ @Test void undefinedVariableThrows() { assertThrows(ExpressionException.class,()->new VarExp("x").eval(new MyDictionary<>(), new interpreter.model.adt.MyHeap())); }
+ @Test void constantReturnsItsValue() throws MyException { assertEquals(new BoolValue(true),new ValueExp(new BoolValue(true)).eval(new MyDictionary<>(), new interpreter.model.adt.MyHeap())); }
 }
