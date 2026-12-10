@@ -1,7 +1,7 @@
 package interpreter.model.stmt;
+
 import interpreter.model.PrgState;
-import interpreter.model.exp.IExp;
-import interpreter.model.type.IType;
-import interpreter.model.value.*;
-import interpreter.exceptions.*;
-public interface IStmt { PrgState execute(PrgState state) throws MyException; }
+import interpreter.exceptions.MyException;
+import java.util.Optional;
+
+public interface IStmt { Optional<PrgState> execute(PrgState state) throws MyException; }
