@@ -120,6 +120,22 @@ public final class Examples {
             new WhileStmt(new RelationalExp(RelOp.GT, V, num(0)), sequence(new PrintStmt(V),
                     new AssignStmt("v", new ArithExp(ArithOp.SUB, V, num(1))))), new PrintStmt(V));
 
+
+    public static final IStmt EX11 = sequence(
+            new VarDeclStmt("v", new IntType()),
+            new VarDeclStmt("a", REF_INT),
+            new AssignStmt("v", num(10)),
+            new NewStmt("a", num(22)),
+            new ForkStmt(sequence(
+                    new WriteHeapStmt("a", num(30)),
+                    new AssignStmt("v", num(32)),
+                    new PrintStmt(V),
+                    new PrintStmt(READ_V)
+            )),
+            new PrintStmt(V),
+            new PrintStmt(READ_V)
+    );
+
     public static IStmt get(int number) {
         return switch (number) {
             case 1 -> EX1;
@@ -132,6 +148,7 @@ public final class Examples {
             case 8 -> EX8;
             case 9 -> EX9;
             case 10 -> EX10;
+            case 11 -> EX11;
 
             default -> throw new IllegalArgumentException(
                     "Alege un exemplu intre 1 si 10."

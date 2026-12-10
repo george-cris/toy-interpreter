@@ -91,7 +91,7 @@ class A4Test {
             var program = PrgState.of(loop);
             program.getSymTable().put("v", new BoolValue(initial));
             var controller = new Controller(new Repository(program), false);
-            controller.oneStep(program);
+            program.oneStep();
             assertEquals(!initial, program.getExeStack().isEmpty());
             controller.allStep();
             assertEquals(new BoolValue(false), program.getSymTable().lookup("v"));
