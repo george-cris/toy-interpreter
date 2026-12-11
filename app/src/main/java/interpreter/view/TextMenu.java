@@ -25,7 +25,7 @@ public class TextMenu {
                 switch(option) {
                     case "0": return;
                     case "1":
-                        for(int i=1;i<=5;i++) output.println(i + ". " + Examples.get(i));
+                        for(int i=1;i<=11;i++) output.println(i + ". " + Examples.get(i));
                         output.print("Exemplul: ");
                         if (!input.hasNextLine()) return;
                         selected=Examples.get(Integer.parseInt(input.nextLine().trim()));
@@ -40,7 +40,8 @@ public class TextMenu {
                         break;
                     default: output.println("Optiune invalida.");
                 }
-            } catch(MyException | IllegalArgumentException e) { output.println("Eroare: " + e.getMessage()); }
+            } catch(InterruptedException e) { Thread.currentThread().interrupt(); output.println("Execuția a fost întreruptă."); }
+            catch(MyException | IllegalArgumentException e) { output.println("Eroare: " + e.getMessage()); }
         }
     }
     public void addCommand(Command command) {

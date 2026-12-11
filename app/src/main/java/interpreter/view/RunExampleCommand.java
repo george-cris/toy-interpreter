@@ -29,6 +29,9 @@ public final class RunExampleCommand extends Command {
             output.println("Rezultat final: " + state.getOut());
         } catch (MyException error) {
             output.println("Eroare: " + error.getMessage());
+        } catch (InterruptedException error) {
+            Thread.currentThread().interrupt();
+            output.println("Execuția a fost întreruptă.");
         }
     }
 }

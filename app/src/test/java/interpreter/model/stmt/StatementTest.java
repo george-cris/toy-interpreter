@@ -24,5 +24,5 @@ class StatementTest {
  @Test void printPropagatesEvaluationError() throws MyException { var s=state(); assertThrows(ExpressionException.class,()->new PrintStmt(new VarExp("missing")).execute(s)); assertEquals(0,s.getOut().size()); }
  @Test void ifSelectsOnlyCorrectBranch() throws MyException { for(boolean cond:new boolean[]{true,false}) { var s=state(); IStmt a=new NopStmt(), b=new PrintStmt(n(3)); new IfStmt(new ValueExp(new BoolValue(cond)),a,b).execute(s); assertSame(cond?a:b,s.getExeStack().pop()); assertTrue(s.getExeStack().isEmpty()); } }
  @Test void nonBooleanConditionThrows() throws MyException { var s=state(); assertThrows(StatementException.class,()->new IfStmt(n(1),new NopStmt(),new NopStmt()).execute(s)); }
- @Test void nopLeavesStateUnchanged() throws MyException { var s=state(); String before=s.toString(); assertSame(s,new NopStmt().execute(s)); assertEquals(before,s.toString()); }
+ @Test void nopLeavesStateUnchanged() throws MyException { var s=state(); String before=s.toString(); assertTrue(new NopStmt().execute(s).isEmpty()); assertEquals(before,s.toString()); }
 }
